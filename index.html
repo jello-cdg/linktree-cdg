@@ -1,24 +1,695 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SobrinhoCDG — links</title>
-<meta name="description" content="SobrinhoCDG, rapper & produtor. Spotify, YouTube, Instagram e contato.">
-<meta property="og:title" content="SobrinhoCDG">
-<meta property="og:description" content="Rapper & produtor — ouve no Spotify, vê no YouTube.">
-<meta property="og:type" content="profile">
-<meta name="twitter:card" content="summary">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SobrinhoCDG - Links</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'PixelFont';
+            src: local('MS Sans Serif'), local('Microsoft Sans Serif'), local('Tahoma');
+        }
+
+        body {
+            font-family: 'PixelFont', 'MS Sans Serif', Tahoma, sans-serif;
+            font-size: 11px;
+            overflow: hidden;
+            background: #008080;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* BOOT SCREEN */
+        #boot-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOut 0.5s ease-in 2.5s forwards;
+        }
+
+        #boot-screen .logo {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 #008080;
+        }
+
+        #boot-screen .text {
+            font-size: 14px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* DESKTOP */
+        #desktop {
+            width: 100%;
+            height: calc(100% - 28px);
+            position: relative;
+            padding: 10px;
+        }
+
+        /* DESKTOP ICONS */
+        .desktop-icon {
+            position: absolute;
+            width: 70px;
+            text-align: center;
+            cursor: pointer;
+            padding: 5px;
+            user-select: none;
+        }
+
+        .desktop-icon:hover {
+            background: rgba(0, 0, 128, 0.2);
+        }
+
+        .desktop-icon .icon-img {
+            width: 32px;
+            height: 32px;
+            margin: 0 auto 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .desktop-icon .icon-label {
+            color: #fff;
+            font-size: 11px;
+            text-shadow: 1px 1px 0 #000;
+            word-wrap: break-word;
+        }
+
+        /* WINDOWS */
+        .window {
+            position: absolute;
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #fff #808080 #808080 #fff;
+            box-shadow: 1px 1px 0 #000;
+            min-width: 300px;
+            max-width: 90vw;
+        }
+
+        .window-titlebar {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: #fff;
+            padding: 3px 5px;
+            font-weight: bold;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: move;
+            user-select: none;
+        }
+
+        .window-titlebar.inactive {
+            background: linear-gradient(90deg, #808080, #b0b0b0);
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 2px;
+        }
+
+        .window-btn {
+            width: 16px;
+            height: 14px;
+            background: #c0c0c0;
+            border: 1px solid;
+            border-color: #fff #808080 #808080 #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .window-btn:active {
+            border-color: #808080 #fff #fff #808080;
+        }
+
+        .window-content {
+            padding: 15px;
+            background: #c0c0c0;
+        }
+
+        /* LINKS */
+        .link-button {
+            display: block;
+            width: 100%;
+            padding: 8px 15px;
+            margin: 8px 0;
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #fff #808080 #808080 #fff;
+            color: #000;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            font-family: inherit;
+            transition: all 0.1s;
+        }
+
+        .link-button:hover {
+            background: #d4d4d4;
+        }
+
+        .link-button:active {
+            border-color: #808080 #fff #fff #808080;
+            padding: 9px 14px 7px 16px;
+        }
+
+        .link-button .icon {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        /* TASKBAR */
+        #taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 28px;
+            background: #c0c0c0;
+            border-top: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 2px;
+            z-index: 1000;
+        }
+
+        #start-button {
+            height: 22px;
+            padding: 0 8px;
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #fff #808080 #808080 #fff;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: bold;
+            font-size: 11px;
+            cursor: pointer;
+            margin-right: 4px;
+        }
+
+        #start-button:active, #start-button.active {
+            border-color: #808080 #fff #fff #808080;
+        }
+
+        #start-button .windows-logo {
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #ff0000 25%, #00ff00 25%, #00ff00 50%, #0000ff 50%, #0000ff 75%, #ffff00 75%);
+        }
+
+        .taskbar-divider {
+            width: 2px;
+            height: 20px;
+            border-left: 1px solid #808080;
+            border-right: 1px solid #fff;
+            margin: 0 4px;
+        }
+
+        #taskbar-items {
+            flex: 1;
+            display: flex;
+            gap: 2px;
+            overflow: hidden;
+        }
+
+        .taskbar-item {
+            height: 22px;
+            padding: 0 10px;
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #fff #808080 #808080 #fff;
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+            cursor: pointer;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .taskbar-item.active {
+            border-color: #808080 #fff #fff #808080;
+            background: #b0b0b0;
+        }
+
+        #clock {
+            height: 22px;
+            padding: 0 8px;
+            background: #c0c0c0;
+            border: 1px solid;
+            border-color: #808080 #fff #fff #808080;
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+            margin-left: 4px;
+        }
+
+        /* START MENU */
+        #start-menu {
+            position: fixed;
+            bottom: 28px;
+            left: 2px;
+            width: 200px;
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #fff #808080 #808080 #fff;
+            display: none;
+            z-index: 1001;
+        }
+
+        #start-menu.show {
+            display: block;
+        }
+
+        .start-menu-sidebar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 24px;
+            background: linear-gradient(180deg, #000080, #1084d0);
+            display: flex;
+            align-items: flex-end;
+            padding: 5px 2px;
+        }
+
+        .start-menu-sidebar span {
+            color: #c0c0c0;
+            font-weight: bold;
+            font-size: 14px;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+
+        .start-menu-items {
+            margin-left: 24px;
+            padding: 2px;
+        }
+
+        .start-menu-item {
+            padding: 5px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+        }
+
+        .start-menu-item:hover {
+            background: #000080;
+            color: #fff;
+        }
+
+        .start-menu-item .icon {
+            font-size: 16px;
+        }
+
+        .start-menu-divider {
+            height: 1px;
+            background: #808080;
+            margin: 2px 0;
+            border-bottom: 1px solid #fff;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .window {
+                min-width: 280px;
+                max-width: 95vw;
+                left: 2.5vw !important;
+                right: 2.5vw;
+            }
+
+            .desktop-icon {
+                width: 60px;
+            }
+
+            .desktop-icon .icon-img {
+                font-size: 20px;
+            }
+
+            #start-menu {
+                width: 180px;
+            }
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 16px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #c0c0c0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #fff #808080 #808080 #fff;
+        }
+    </style>
 </head>
 <body>
-<main>
-  <h1 id="artist">SobrinhoCDG</h1>
-  <p id="bio"></p>
-  <nav id="links" aria-label="Links do SobrinhoCDG"></nav>
-  <footer>feito pelo Jello 🍮</footer>
-</main>
-<script src="utm.js"></script>
+    <!-- BOOT SCREEN -->
+    <div id="boot-screen">
+        <div class="logo">SobrinhoCDG</div>
+        <div class="text">Starting Windows 95...</div>
+    </div>
+
+    <!-- DESKTOP -->
+    <div id="desktop">
+        <!-- Desktop Icons -->
+        <div class="desktop-icon" style="top: 10px; left: 10px;" onclick="openWindow('links')">
+            <div class="icon-img">🎵</div>
+            <div class="icon-label">Meus Links</div>
+        </div>
+
+        <div class="desktop-icon" style="top: 100px; left: 10px;" onclick="openWindow('about')">
+            <div class="icon-img">📁</div>
+            <div class="icon-label">Sobre.txt</div>
+        </div>
+
+        <div class="desktop-icon" style="top: 190px; left: 10px;" onclick="openWindow('contact')">
+            <div class="icon-img">📧</div>
+            <div class="icon-label">Contato</div>
+        </div>
+
+        <!-- Main Links Window -->
+        <div class="window" id="window-links" style="top: 50px; left: 100px; z-index: 100;">
+            <div class="window-titlebar" onmousedown="startDrag(event, 'window-links')">
+                <span>🎵 SobrinhoCDG - Links Oficiais</span>
+                <div class="window-controls">
+                    <div class="window-btn" onclick="minimizeWindow('window-links')">_</div>
+                    <div class="window-btn" onclick="maximizeWindow('window-links')">□</div>
+                    <div class="window-btn" onclick="closeWindow('window-links')">✕</div>
+                </div>
+            </div>
+            <div class="window-content">
+                <a href="https://open.spotify.com/artist/SOBREINHOCDG?utm_source=linktree&utm_medium=social&utm_campaign=sobrinhocdg" target="_blank" class="link-button" onclick="playClick()">
+                    <span class="icon">🎧</span>Spotify
+                </a>
+                <a href="https://youtube.com/@SobrinhoCDG?utm_source=linktree&utm_medium=social&utm_campaign=sobrinhocdg" target="_blank" class="link-button" onclick="playClick()">
+                    <span class="icon">📺</span>YouTube
+                </a>
+                <a href="https://instagram.com/SobrinhoCDG?utm_source=linktree&utm_medium=social&utm_campaign=sobrinhocdg" target="_blank" class="link-button" onclick="playClick()">
+                    <span class="icon">📸</span>Instagram
+                </a>
+                <a href="mailto:contato@sobrinhocdg.com?subject=Beats/Management&body=Olá SobrinhoCDG,%0A%0AGostaria de falar sobre:" class="link-button" onclick="playClick()">
+                    <span class="icon">💼</span>Beats & Management
+                </a>
+            </div>
+        </div>
+
+        <!-- About Window -->
+        <div class="window" id="window-about" style="top: 150px; left: 200px; z-index: 99; display: none;">
+            <div class="window-titlebar" onmousedown="startDrag(event, 'window-about')">
+                <span>📁 Sobre.txt</span>
+                <div class="window-controls">
+                    <div class="window-btn" onclick="minimizeWindow('window-about')">_</div>
+                    <div class="window-btn" onclick="maximizeWindow('window-about')">□</div>
+                    <div class="window-btn" onclick="closeWindow('window-about')">✕</div>
+                </div>
+            </div>
+            <div class="window-content" style="font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.6;">
+                <p><strong>SobrinhoCDG</strong></p>
+                <p>Rapper & Produtor</p>
+                <p>─────────────────────</p>
+                <p>Beats pesados, letras afiadas.</p>
+                <p>Do estúdio pra sua playlist.</p>
+                <p>─────────────────────</p>
+                <p>© 2026 SobrinhoCDG</p>
+            </div>
+        </div>
+
+        <!-- Contact Window -->
+        <div class="window" id="window-contact" style="top: 200px; left: 250px; z-index: 98; display: none;">
+            <div class="window-titlebar" onmousedown="startDrag(event, 'window-contact')">
+                <span>📧 Contato</span>
+                <div class="window-controls">
+                    <div class="window-btn" onclick="minimizeWindow('window-contact')">_</div>
+                    <div class="window-btn" onclick="maximizeWindow('window-contact')">□</div>
+                    <div class="window-btn" onclick="closeWindow('window-contact')">✕</div>
+                </div>
+            </div>
+            <div class="window-content">
+                <p style="margin-bottom: 10px;"><strong>Para parcerias, beats e management:</strong></p>
+                <a href="mailto:contato@sobrinhocdg.com?subject=Contato%20Profissional" class="link-button" onclick="playClick()">
+                    <span class="icon">📧</span>contato@sobrinhocdg.com
+                </a>
+                <p style="margin-top: 15px; font-size: 10px; color: #666;">
+                    Resposta em até 48h úteis
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASKBAR -->
+    <div id="taskbar">
+        <div id="start-button" onclick="toggleStartMenu()">
+            <div class="windows-logo"></div>
+            <span>Iniciar</span>
+        </div>
+        <div class="taskbar-divider"></div>
+        <div id="taskbar-items">
+            <div class="taskbar-item active" onclick="focusWindow('window-links')">🎵 Links Oficiais</div>
+        </div>
+        <div id="clock">00:00</div>
+    </div>
+
+    <!-- START MENU -->
+    <div id="start-menu">
+        <div class="start-menu-sidebar">
+            <span>SobrinhoCDG</span>
+        </div>
+        <div class="start-menu-items">
+            <div class="start-menu-item" onclick="openWindow('links'); toggleStartMenu();">
+                <span class="icon">🎵</span>
+                <span>Meus Links</span>
+            </div>
+            <div class="start-menu-item" onclick="openWindow('about'); toggleStartMenu();">
+                <span class="icon">📁</span>
+                <span>Sobre</span>
+            </div>
+            <div class="start-menu-item" onclick="openWindow('contact'); toggleStartMenu();">
+                <span class="icon">📧</span>
+                <span>Contato</span>
+            </div>
+            <div class="start-menu-divider"></div>
+            <div class="start-menu-item" onclick="window.location.reload()">
+                <span class="icon">🔄</span>
+                <span>Reiniciar</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CLOCK
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${hours}:${minutes}`;
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // WINDOW MANAGEMENT
+        let zIndexCounter = 100;
+        let draggedWindow = null;
+        let offsetX, offsetY;
+
+        function startDrag(e, windowId) {
+            draggedWindow = document.getElementById(windowId);
+            const rect = draggedWindow.getBoundingClientRect();
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+            
+            zIndexCounter++;
+            draggedWindow.style.zIndex = zIndexCounter;
+            
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', stopDrag);
+            e.preventDefault();
+        }
+
+        function drag(e) {
+            if (!draggedWindow) return;
+            
+            const newX = e.clientX - offsetX;
+            const newY = e.clientY - offsetY;
+            
+            draggedWindow.style.left = newX + 'px';
+            draggedWindow.style.top = newY + 'px';
+        }
+
+        function stopDrag() {
+            draggedWindow = null;
+            document.removeEventListener('mousemove', drag);
+            document.removeEventListener('mouseup', stopDrag);
+        }
+
+        function closeWindow(windowId) {
+            document.getElementById(windowId).style.display = 'none';
+        }
+
+        function minimizeWindow(windowId) {
+            document.getElementById(windowId).style.display = 'none';
+        }
+
+        function maximizeWindow(windowId) {
+            const win = document.getElementById(windowId);
+            if (win.dataset.maximized === 'true') {
+                win.style.width = win.dataset.originalWidth;
+                win.style.height = win.dataset.originalHeight;
+                win.style.left = win.dataset.originalLeft;
+                win.style.top = win.dataset.originalTop;
+                win.dataset.maximized = 'false';
+            } else {
+                win.dataset.originalWidth = win.style.width;
+                win.dataset.originalHeight = win.style.height;
+                win.dataset.originalLeft = win.style.left;
+                win.dataset.originalTop = win.style.top;
+                win.style.width = '95vw';
+                win.style.height = 'calc(100vh - 50px)';
+                win.style.left = '2.5vw';
+                win.style.top = '10px';
+                win.dataset.maximized = 'true';
+            }
+        }
+
+        function openWindow(type) {
+            const windowMap = {
+                'links': 'window-links',
+                'about': 'window-about',
+                'contact': 'window-contact'
+            };
+            
+            const windowId = windowMap[type];
+            const win = document.getElementById(windowId);
+            win.style.display = 'block';
+            
+            zIndexCounter++;
+            win.style.zIndex = zIndexCounter;
+        }
+
+        function focusWindow(windowId) {
+            const win = document.getElementById(windowId);
+            win.style.display = 'block';
+            zIndexCounter++;
+            win.style.zIndex = zIndexCounter;
+        }
+
+        // START MENU
+        function toggleStartMenu() {
+            const menu = document.getElementById('start-menu');
+            const button = document.getElementById('start-button');
+            menu.classList.toggle('show');
+            button.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('start-menu');
+            const button = document.getElementById('start-button');
+            if (!menu.contains(e.target) && !button.contains(e.target)) {
+                menu.classList.remove('show');
+                button.classList.remove('active');
+            }
+        });
+
+        // SOUND EFFECT
+        function playClick() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'square';
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.1);
+            } catch (e) {
+                // Silent fail if audio not supported
+            }
+        }
+
+        // TOUCH SUPPORT FOR MOBILE
+        let touchStartX, touchStartY;
+        
+        document.querySelectorAll('.window-titlebar').forEach(titlebar => {
+            titlebar.addEventListener('touchstart', function(e) {
+                const windowId = this.parentElement.id;
+                draggedWindow = document.getElementById(windowId);
+                const touch = e.touches[0];
+                const rect = draggedWindow.getBoundingClientRect();
+                offsetX = touch.clientX - rect.left;
+                offsetY = touch.clientY - rect.top;
+                
+                zIndexCounter++;
+                draggedWindow.style.zIndex = zIndexCounter;
+            });
+            
+            titlebar.addEventListener('touchmove', function(e) {
+                if (!draggedWindow) return;
+                const touch = e.touches[0];
+                const newX = touch.clientX - offsetX;
+                const newY = touch.clientY - offsetY;
+                
+                draggedWindow.style.left = newX + 'px';
+                draggedWindow.style.top = newY + 'px';
+                e.preventDefault();
+            });
+            
+            titlebar.addEventListener('touchend', function() {
+                draggedWindow = null;
+            });
+        });
+
+        // BOOT ANIMATION
+        setTimeout(() => {
+            document.getElementById('boot-screen').style.display = 'none';
+        }, 3000);
+    </script>
 </body>
 </html>
